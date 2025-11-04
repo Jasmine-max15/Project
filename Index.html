@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K-Pop Groups</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-image: url("Background.jpg");
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      text-align: center;
+    }
+
+    header {
+      background: #111;
+      color: #fff;
+      padding: 2rem 1rem;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    header p {
+      margin-top: 0.5rem;
+      font-size: 1rem;
+    }
+
+    nav {
+      background: #222;
+      padding: 0.8rem 1rem;
+      display: flex;
+      justify-content: flex-end;
+      gap: 1rem;
+    }
+
+    nav label {
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      background: #ff4081;
+      padding: 0.4rem 0.8rem;
+      border-radius: 8px;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 2rem auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      text-align: left;
+    }
+
+    main h2 {
+      width: 100%;
+    }
+
+    main p {
+      width: 100%;
+      line-height: 1.6;
+      
+    }
+
+    .group-card {
+      background: #fff;
+      width: 200px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s;
+      text-align: center;
+    }
+
+    .group-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .group-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: contain;
+      background: #eee;
+    }
+
+    
+    .group-card a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 50px;             /* fixed height for all buttons */
+  background: #ff4081;
+  color: #fff;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 0 0 12px 12px;
+  transition: background 0.3s;
+}
+    .group-card a:hover {
+      background: #e73370;
+    }
+
+    footer {
+      background: #111;
+      color: #fff;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+
+    .modal-wrap {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    input[type="checkbox"].hc { display: none; }
+
+    #show-login:checked ~ .modal-wrap.login,
+    #show-signup:checked ~ .modal-wrap.signup {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal {
+      background: #fff;
+      padding: 1.5rem 2rem;
+      border-radius: 12px;
+      max-width: 320px;
+      width: 90%;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      position: relative;
+      text-align: left;
+      z-index: 2;
+    }
+
+    .modal h3 {
+      margin: 0 0 0.8rem 0;
+    }
+
+    .modal label.close-x {
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: #000;
+    }
+
+    .modal .field {
+      margin-bottom: 0.8rem;
+    }
+
+    .modal .field label {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 0.3rem;
+      color: #333;
+    }
+
+    .modal .field input {
+      width: 100%;
+      padding: 0.5rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    .modal .btn-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .modal .btn {
+      padding: 0.5rem 0.9rem;
+      border-radius: 6px;
+      cursor: pointer;
+      background: #ff4081;
+      color: #fff;
+      font-weight: bold;
+      text-decoration: none;
+      border: none;
+    }
+
+    .modal .btn.secondary {
+      background: #eee;
+      color: #111;
+    }
+
+    .modal .switch {
+      text-align: center;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .modal .switch label {
+      color: #ff4081;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      border-radius: inherit;
+      z-index: 1;
+    }
+
+    @media(max-width: 600px){
+      main { gap: 1rem; }
+      .group-card { width: 45%; }
+    }
+  </style>
+</head>
+<body>
+
+<input type="checkbox" id="show-login" class="hc" />
+<input type="checkbox" id="show-signup" class="hc" />
+
+<header>
+  <h1 style="color: #e73370; font-size: 200px; font-style: normal;">SEOUL BEATS</h1>
+  <p>Click on a group to view members, music videos, and more!</p>
+</header>
+
+<nav>
+  <label for="show-login">Login</label>
+  <label for="show-signup">Sign Up</label>
+</nav>
+
+<main>
+  <h2 style="text-align: center; color: #e73370; font-style: oblique;">What is K-Pop?</h2>
+  <img src="https://s3.envato.com/files/eb267e8f-ec4e-4b95-98be-7c9ea691924b/inline_image_preview.jpg" alt="K-POP" width="auto-fit">
+  <p style="font-size: 20px;">
+    K-pop, short for Korean Pop, is a popular music genre that originated in South Korea and has become a global cultural phenomenon. It blends different musical styles such as pop, hip-hop, R&B, electronic dance, and rock, often combined with catchy melodies, vibrant visuals, and synchronized choreography.<BR>
+
+Here’s a detailed description:<BR>
+
+🌟 1. Meaning and Origin: <BR>
+
+K-pop refers to modern South Korean pop music that emerged in the 1990s, heavily influenced by Western pop, hip-hop, and dance music.<BR>
+
+The modern K-pop industry began with groups like Seo Taiji and Boys in 1992, who introduced rap, rock, and techno to Korean music.
+<BR>
+🎶 2. Characteristics: <BR>
+
+Music: K-pop songs often mix multiple genres in a single track and feature both Korean and English lyrics.<BR>
+
+Dance: Intricate, well-coordinated choreography is a major part of performances.<BR>
+
+Fashion: Artists are known for their unique and trend-setting outfits, often influencing global fashion trends.<BR>
+
+Visuals: High-quality music videos with strong storytelling and aesthetics are key to K-pop’s appeal.
+<BR>
+💫 3. Idols and Groups: <BR>
+K-pop is driven by “idol culture”, where artists (called idols) are trained for years in singing, dancing, acting, and media presence before debuting.
+<BR>
+Popular groups include BTS, BLACKPINK, EXO, TWICE, Stray Kids, GOT7, TXT, and many more.
+<BR>
+Each group has a unique concept or theme, such as cute, dark, futuristic, or romantic styles.<BR>
+
+🌍 4. Global Influence: <BR>
+
+K-pop has gained massive international success through social media, YouTube, and global tours.<BR>
+
+It has created a strong fan culture, with dedicated fandoms like ARMY (BTS) or BLINK (BLACKPINK).
+<BR>
+K-pop has also contributed to the spread of Korean culture (Hallyu Wave) worldwide, including fashion, language, and entertainment.
+<BR>
+🎤 5. Cultural Impact: <BR>
+K-pop promotes messages of self-love, unity, and creativity.<BR>
+
+It has helped put South Korea on the global cultural map, influencing not just music but also film, beauty, and lifestyle.
+  </p>
+
+  <div class="group-card">
+    <img src="GOT7 Logo.png" alt="GOT7 Logo">
+    <a href="GOT7.html">GOT7</a>
+  </div>
+
+  <div class="group-card">
+    <img src="Stray Kids.jpg" alt="Stray Kids Logo">
+    <a href="Stray Kids.html">STRAY KIDS</a>
+  </div>
+
+  <div class="group-card">
+    <img src="BTS Logo.jpg" alt="BTS Logo">
+    <a href="BTS.html">BTS</a>
+  </div>
+
+  <div class="group-card">
+    <img src="TXT Logo.jpg" alt="TXT Logo">
+    <a href="Tomprrow X Together.html">TOMORROW X TOGETHER</a>
+  </div>
+</main>
+
+<!-- LOGIN MODAL -->
+<div class="modal-wrap login">
+  <label class="overlay" for="show-login"></label>
+  <div class="modal">
+    <label class="close-x" for="show-login">✕</label>
+    <h3>USER LOGIN</h3>
+    <div class="field">
+      <label for="login-username">Username</label>
+      <input id="login-username" type="text" placeholder="Enter username">
+    </div>
+    <div class="field">
+      <label for="login-password">Password</label>
+      <input id="login-password" type="password" placeholder="Enter password">
+    </div>
+    <div class="btn-row">
+      <label class="btn secondary" for="show-login">Cancel</label>
+      <button class="btn" id="loginBtn">Login</button>
+    </div>
+    <div class="switch">
+      Don’t have an account?
+      <label for="show-login" onclick="document.getElementById('show-signup').checked = true;">Sign Up</label>
+    </div>
+  </div>
+</div>
+
+<!-- SIGNUP MODAL -->
+<div class="modal-wrap signup">
+  <label class="overlay" for="show-signup"></label>
+  <div class="modal">
+    <label class="close-x" for="show-signup">✕</label>
+    <h3>SIGN UP</h3>
+    <div class="field">
+      <label for="signup-username">Username</label>
+      <input id="signup-username" type="text" placeholder="Choose a username">
+    </div>
+    <div class="field">
+      <label for="signup-password">Password</label>
+      <input id="signup-password" type="password" placeholder="Create a password">
+    </div>
+    <div class="btn-row">
+      <label class="btn secondary" for="show-signup">Cancel</label>
+      <button class="btn" id="signupBtn">Sign Up</button>
+    </div>
+    <div class="switch">
+      Already have an account?
+      <label for="show-signup" onclick="document.getElementById('show-login').checked = true;">Login</label>
+    </div>
+  </div>
+</div>
+
+<footer>
+  &copy; 2025 SEOUL BEATS | K-POP
+</footer>
+
+<!-- JavaScript -->
+<script>
+  // Sign Up
+  document.getElementById("signupBtn").addEventListener("click", function() {
+    const username = document.getElementById("signup-username").value.trim();
+    const password = document.getElementById("signup-password").value.trim();
+
+    if (!username || !password) {
+      alert("Please fill in both fields.");
+      return;
+    }
+
+    if (localStorage.getItem(username)) {
+      alert("Username already exists. Please choose another one.");
+      return;
+    }
+
+    localStorage.setItem(username, password);
+    alert("Sign up successful! You can now log in.");
+    document.getElementById("show-signup").checked = false;
+    document.getElementById("show-login").checked = true;
+  });
+
+  // Login
+  document.getElementById("loginBtn").addEventListener("click", function() {
+    const username = document.getElementById("login-username").value.trim();
+    const password = document.getElementById("login-password").value.trim();
+
+    const storedPassword = localStorage.getItem(username);
+
+    if (storedPassword === password) {
+      alert("Welcome, " + username + "! Login successful.");
+      document.getElementById("show-login").checked = false;
+    } else {
+      alert("Invalid username or password.");
+    }
+  });
+</script>
+
+</body>
+</html>

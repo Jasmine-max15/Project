@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yeonjun - TXT</title>
+  <style>
+    body {
+       font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background:white;
+      font-family: Arial, sans-serif;
+  margin: 0;
+  background-image: url("BGIMG.jpg");
+  background-size: cover;   /* Makes image cover full screen */
+  background-repeat: no-repeat;
+  background-attachment: fixed; /* Stays fixed when scrolling */
+  text-align: center;
+    }
+    p {
+      font-size: larger;
+    }
+
+    header {
+      background:#ff006e;
+      color: white;
+      padding: 1.2rem;
+      text-align: center;
+    }
+    .profile-container {
+      max-width: 800px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .profile-container img {
+      width: 220px;
+      border-radius: 12px;
+      display: block;
+      margin: 0 auto;
+    }
+    .profile-container h2 {
+      text-align: center;
+       color: #3f51b5;
+      margin-top: 1rem;
+    }
+    .profile-container p {
+      text-align: justify;
+      line-height: 1.6;
+      color: #333;
+    }
+    .info {
+      margin-top: 1.5rem;
+    }
+    .info p {
+      margin: 0.5rem 0;
+    }
+    .info strong {
+      display: inline-block;
+      width: 140px;
+      color: #444;
+    }
+
+    /* Gallery */
+    .gallery h3 {
+      text-align: center;
+     color: #ff006e;
+      margin-bottom: 1rem;
+    }
+    .gallery-grid {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      overflow-x: auto;
+      padding: 1rem 0;
+      flex-wrap: wrap;
+    }
+    .gallery-grid img {
+      max-width: 750px;   
+      max-height: 450px; 
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+      flex-shrink: 0;
+    }
+    .gallery-grid img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Videos */
+    .videos {
+      margin-top: 2rem;
+    }
+    .videos h3 {
+      text-align: center;
+      color:#ff006e;
+      margin-bottom: 1rem;
+    }
+    .video-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+    .video-container iframe {
+      width: 360px;
+      height: 200px;
+      border-radius: 10px;
+      border: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background:#ff006e;
+      color: #fff;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Yeonjun - TXT</h1>
+  </header>
+
+  <div class="profile-container">
+    <img src="Yeon.jpg" alt="Yeonjun">
+
+    <h2>Yeonjun</h2>
+    <p>
+      Yeonjun (연준), born <strong>Choi Yeonjun</strong>, is the eldest member of <strong>Tomorrow X Together (TXT)</strong>.  
+      He is widely praised as an all-rounder — excelling in dancing, rapping, singing, and stage presence.  
+      Known for his charisma and powerful performances, Yeonjun has often been referred to as the “4th Gen It Boy.”
+    </p>
+
+    <div class="info">
+      <p><strong>Full Name:</strong> Choi Yeonjun (최연준)</p>
+      <p><strong>Date of Birth:</strong> September 13, 1999</p>
+      <p><strong>Nationality:</strong> Korean</p>
+      <p><strong>Position:</strong> Rapper, Vocalist, Dancer</p>
+      <p><strong>Group:</strong> TXT (Tomorrow X Together)</p>
+    </div>
+  </div>
+
+  <div class="gallery">
+    <h3>Gallery</h3>
+    <div class="gallery-grid">
+      <img src="https://i.pinimg.com/736x/c2/de/2f/c2de2ff1c43dc1c713c144ae110e8972.jpg" alt="Yeonjun 1">
+      <img src="https://i.pinimg.com/736x/21/24/d4/2124d4c572b3f64e4188a62c2a20031b.jpg" alt="Yeonjun 2">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUitVxqWe6cWBwGNCsfrA_xiZczHKngP6mmA&s" alt="Yeonjun 3">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmpaSq0M7fNsEyjNJnJ_rQEWbws0b4b7mY4Q&s" alt="Yeonjun 4">
+      <img src="https://images.moneycontrol.com/static-mcnews/2024/08/20240817143104_yuyuyu.jpg?impolicy=website&width=770&height=431" alt="Yeonjun 5">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfHEitQWTfKgKT0WCf5OMCfVlDhmOai7PKjw&s" alt="Yeonjun 6">
+      <img src="https://i.pinimg.com/736x/93/9a/5a/939a5a82825dca3787d1c32aec3567a8.jpg" alt="Yeonjun 7">
+      <img src="https://www.musicmundial.com/en/wp-content/uploads/2025/05/TXTs-Yeonjun-is-the-new-Benefit-global-ambassador-.jpg" alt="Yeonjun 8">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdNZ2VefXYUXyCRKQTZRph8QyosdGaCptTMy_RAJhMzrDENf0di6YdZ-7kU8xS2H9Y754&usqp=CAU" alt="Yeonjun 9">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR07OG6UIIcAExhLeXqQqGQrdH4yWrCCj468g&s" alt="Yeonjun 10">
+    </div>
+  </div>
+
+  <div class="videos">
+    <h3> Yeonjun's Videos </h3>
+    <div class="video-container">
+      <iframe width="560" height="315" src="https://www.youtube.com/embed/unjJ3aicvIw?si=__CldTBk9q7HJ3d3" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <iframe width="560" height="315" src="https://www.youtube.com/embed/5jRaQBcgJW8?si=jNG_wrKoQaTjALbZ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <iframe width="560" height="315" src="https://www.youtube.com/embed/eD8NC174Jik?si=zD6FPdfEn0haIFnw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 SEOUL BEATS | TXT</p>
+  </footer>
+
+</body>
+</html>
